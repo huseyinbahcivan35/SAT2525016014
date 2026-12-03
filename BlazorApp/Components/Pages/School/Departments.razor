@@ -1,0 +1,84 @@
+@page "/departments"
+
+@* Sayfa başlığı *@
+<XPageTitle Title="Bölümler" />
+
+@* Listeleme: filtreleme, sıralama ve sayfalama *@
+<XFilter TItem="Entity"
+         Model="dbModel"
+         FieldDefinitions="FieldDefinitions"
+         OnChanged="LoadAsync" />
+
+<XSort TItem="Entity"
+       Model="dbModel"
+       FieldDefinitions="FieldDefinitions"
+       OnChanged="LoadAsync" />
+
+<XPager TItem="Entity"
+        Model="dbModel"
+        OnChanged="LoadAsync" />
+
+@* Yeni, güncelle ve sil formu *@
+@if (form.Row is { } formRow && formRow.Operation is { } operation)
+{
+    <XForm @key="formRow"
+           TItem="Entity"
+           Item="formRow.Item"
+           FieldDefinitions="FieldDefinitions"
+           Operation="operation"
+           IsBusy="dbModel.IsBusy"
+           OnSave="form.Save"
+           OnClose="form.Close" />
+}
+
+@* Kayıt listesi ve tablo işlemleri *@
+<XTable TItem="Entity"
+        Model="dbModel"
+        FieldDefinitions="FieldDefinitions"
+        OnNew="() => form.Open(Operation.Insert)"
+        OnUpdate="item => form.Open(Operation.Update, item)"
+        OnDelete="item => form.Open(Operation.Delete, item)"
+        OnSave="() => dbProvider.SetItemsAsync(dbModel)" />
+
+@using BlazorApp.Components.XComponents
+@using DbModels
+@using DbProviders
+@using Entity = Entities.Department
+@using Enums
+@using FieldDefinitions
+@using Helpers
+
+@inject IDbModel<Entity> dbModel
+@inject IDbProvider<Entity> dbProvider
+
+@code {
+    #region Alan tanımları
+
+    private static readonly FieldDefinition[] FieldDefinitions =
+    [
+        new(nameof(Entity.Id), "Id", "2-7,12,18-24,36"),
+        new(nameof(Entity.Name), "Bölüm Adı", "ad1,ad2")
+    ];
+
+    #endregion
+
+    #region Veri yükleme
+
+    private XFormHelper<Entity> form = default!;
+
+    protected override Task OnInitializedAsync()
+    {
+        form = new XFormHelper<Entity>(dbModel);
+        dbModel.GetProcedure = "School.Sp_Get_Departments";
+        dbModel.SetProcedure = "School.Sp_Set_Departments";
+        return LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        form.Close();
+        await dbProvider.GetItemsAsync(dbModel);
+    }
+
+    #endregion
+}

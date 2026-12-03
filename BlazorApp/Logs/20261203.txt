@@ -1,0 +1,8 @@
+﻿Timestamp,Level,Category,Operation,Message
+"2026-12-02T21:31:44.8941355Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 30."
+"2026-12-02T21:31:45.0637619Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 30."
+"2026-12-02T21:49:13.5459916Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 30."
+"2026-12-02T21:50:22.5359336Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 30."
+"2026-12-02T21:50:51.9867772Z","Information","Departments_Logs","Save","Insert: 3, Update: 2, Delete: 1. -1: 1 delete | 0: 2 update | 1: 3 insert"
+"2026-12-02T22:08:21.4596630Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 32."
+"2026-12-02T22:08:23.1122931Z","Information","Departments_Logs","List","Bölümler listelendi. Sayfa: 1, toplam: 32."
