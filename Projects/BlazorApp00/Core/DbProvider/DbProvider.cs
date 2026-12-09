@@ -80,9 +80,20 @@ public sealed class DbProvider<T>(IUnitOfWork unitOfWork) : IDbProvider<T>
                     .Select(row => row.Message).Distinct())
                 : string.Join(" | ", result.Select(row =>
                     $"{row.OperationType.ToEnum<Operation>().DisplaySymbolText()}: {row.AffectedCount} {row.Message}"));
-            //set işleminden sonra, modeli yeniden okumak için
 
-            if (!model.IsError) await ReadItemsAsync(model);
+            // Başarılı SET sonrasında bekleyen işlemleri temizle ve listeyi yeniden oku.
+            if (!model.IsError)
+            {
+                model.Items.Clear();
+                try
+                {
+                    await ReadItemsAsync(model);
+                }
+                catch (Exception)
+                {
+                    model.Message = "Kayıt tamamlandı; liste yenilenemedi. Listeyi yeniden yükleyin.";
+                }
+            }
             
         }
         catch (Exception ex)

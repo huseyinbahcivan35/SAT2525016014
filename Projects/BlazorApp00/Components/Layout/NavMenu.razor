@@ -1,37 +1,57 @@
 @* Konum: Components/Layout/NavMenu.razor içinde <nav class="flex-column"> altındaki bağlantı listesi.
-   Şablondaki Home, Counter, Weather ve hesap bağlantılarınız olduğu gibi kalır; aşağıdakiler onların yanına eklenir. *@
+   Şablondaki Home, Counter, Weather ve hesap bağlantıları olduğu gibi kalır; aşağıdakiler onların yanına eklenir.
+   Mevcut EF ve Bölümler/Öğrenciler bağlantıları yeniden oluşturulmaz, yalnızca başlıkları değişir. *@
 
-@* Yönerge 02: EF *@
+@* Dev Guide 02-1 / 04-1: EF *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="ef_departments_simple">
+        EF Bölümler (Simple)
+    </NavLink>
+</div>
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="ef_students_simple">
+        EF Öğrenciler (Simple)
+    </NavLink>
+</div>
 <div class="nav-item px-3">
     <NavLink class="nav-link"
              href="ef_departments">
-        EF Bölümler
+        EF Bölümler (Alt bileşenler)
     </NavLink>
 </div>
 <div class="nav-item px-3">
     <NavLink class="nav-link"
              href="ef_students">
-        EF Öğrenciler
+        EF Öğrenciler (Alt bileşenler)
     </NavLink>
 </div>
 
-@* Yönerge 03: UOW - DbProvider - DbModel *@
+@* Dev Guide 03-1 / 04-1: DB (SP) *@
 <div class="nav-item px-3">
-    <NavLink class="nav-link" href="departments">Bölümler</NavLink>
+    <NavLink class="nav-link" href="departments-simple">Bölümler (Simple)</NavLink>
 </div>
 
 <div class="nav-item px-3">
-    <NavLink class="nav-link" href="students">Öğrenciler</NavLink>
+    <NavLink class="nav-link" href="students-simple">Öğrenciler (Simple)</NavLink>
+</div>
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="departments">Bölümler (XComponents)</NavLink>
 </div>
 
-@* Yönerge 05: Modal *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="students">Öğrenciler (XComponents)</NavLink>
+</div>
+
+@* Eski Yönerge 05: Modal *@
 <div class="nav-item px-3">
     <NavLink class="nav-link" href="students-modals">
         Öğrenciler - Modal
     </NavLink>
 </div>
 
-@* Yönerge 07: Loglama *@
+@* Eski Yönerge 07: Loglama *@
 <div class="nav-item px-3"><NavLink class="nav-link"
          href="logs_file">Dosya Logları</NavLink></div>
 <div class="nav-item px-3"><NavLink class="nav-link"
