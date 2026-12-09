@@ -1,0 +1,34 @@
+@page "/ef_departments"
+@using BlazorApp00.Components.EFComponents
+@using Entities
+@using EFClasses
+
+<PageTitle>EF - Bölümler</PageTitle>
+<h1>EF - Bölümler</h1>
+<EFFilter TItem="Department" Model="model" OnChanged="LoadAsync" />
+<EFSort TItem="Department" Model="model" OnChanged="LoadAsync" />
+<EFPager TItem="Department" Model="model" OnChanged="LoadAsync" />
+<EFTable @ref="table" TItem="Department" Model="model" OnStateChanged="Refresh">
+    <EditFields Context="entity">
+        <label>
+            Bölüm adı
+            <InputText @bind-Value="entity.Name" />
+        </label>
+    </EditFields>
+</EFTable>
+
+@code
+{
+    private static readonly EFColumn<Department>[] columns =
+    [
+        new(nameof(Department.Id), "Id"),
+        new(nameof(Department.Name), "Bölüm adı", Editable: true),
+        new(nameof(Department.CreatedBy), "Oluşturan"),
+        new(nameof(Department.CreatedDateTime), "Oluşturulma zamanı", Filterable: false)
+    ];
+
+    private readonly EFModel<Department> model = new() { Columns = columns };
+    private EFTable<Department>? table;
+    private Task LoadAsync() => table?.ReloadAsync() ?? Task.CompletedTask;
+    private void Refresh() => StateHasChanged();
+}

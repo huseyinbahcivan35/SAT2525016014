@@ -1,0 +1,6 @@
+<!-- Konum: Project öğesinin içi. -->
+<ItemGroup>
+  <Content Update="InitData/**/*.json"
+           CopyToOutputDirectory="PreserveNewest"
+           CopyToPublishDirectory="PreserveNewest" />
+</ItemGroup>

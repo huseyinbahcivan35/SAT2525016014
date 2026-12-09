@@ -1,0 +1,47 @@
+@* Konum: Components/Layout/NavMenu.razor içinde <nav class="flex-column"> altındaki bağlantı listesi.
+   Şablondaki Home, Counter, Weather ve hesap bağlantılarınız olduğu gibi kalır; aşağıdakiler onların yanına eklenir. *@
+
+@* Yönerge 02: EF *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="ef_departments">
+        EF Bölümler
+    </NavLink>
+</div>
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="ef_students">
+        EF Öğrenciler
+    </NavLink>
+</div>
+
+@* Yönerge 03: UOW - DbProvider - DbModel *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="departments">Bölümler</NavLink>
+</div>
+
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="students">Öğrenciler</NavLink>
+</div>
+
+@* Yönerge 05: Modal *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="students-modals">
+        Öğrenciler - Modal
+    </NavLink>
+</div>
+
+@* Yönerge 07: Loglama *@
+<div class="nav-item px-3"><NavLink class="nav-link"
+         href="logs_file">Dosya Logları</NavLink></div>
+<div class="nav-item px-3"><NavLink class="nav-link"
+         href="logs_db">Veritabanı Logları</NavLink></div>
+<div class="nav-item px-3"><NavLink class="nav-link"
+         href="logs_trigger">Tetikleyici Logları</NavLink></div>
+
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="students-logs">
+        Öğrenciler - Loglama
+    </NavLink>
+</div>

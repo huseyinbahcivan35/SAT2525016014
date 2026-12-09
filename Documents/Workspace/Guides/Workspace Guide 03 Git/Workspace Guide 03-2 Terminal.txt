@@ -1,0 +1,73 @@
+Çalışma klasörü yönergesi 03 - Terminal komutları
+
+Mac, Windows CMD ve Windows PowerShell için ortaktır.
+
+Bütün komutlar Git deposunun bulunduğu ana çalışma klasöründe çalıştırılır; aynı depo çalışma klasörünün tamamı için kullanılır.
+
+AD_SOYAD ve EMAIL_ADRESI alanlarını kendi bilgilerinle değiştir.
+
+DEPO_ADI, mutlaka SAT öneki ile tam öğrenci numarandan oluşmalı ve çalışma klasörünün adıyla aynı olmalıdır. Kayıt yılın 2024 veya öncesiyse SAT2N25160NN, 2025 veya sonrasıysa SAT2N250160NN biçimini kullan. Numaranın yazımını koru.
+
+Adım-02
+
+gh auth login --hostname github.com --git-protocol https --web
+gh auth setup-git --hostname github.com
+gh auth status
+
+Adım-03
+
+git config --global user.name "AD_SOYAD"
+git config --global user.email "EMAIL_ADRESI"
+
+Adım-04
+
+git init -b main
+
+Adım-05
+
+gh repo create DEPO_ADI --private --source=. --remote=origin
+
+Adım-06
+
+Depo kontrolü (isteğe bağlı): Bu adım atlanabilir.
+
+git status
+git remote -v
+gh repo view --json nameWithOwner,url,isPrivate
+
+Adım-07
+
+İlk PUSH: Commit açıklamasındaki örnek tarih-saati güncel tarih-saatinle değiştir.
+
+git status
+git add .
+git commit -m "2026-12-01 23:45"
+git push -u origin main
+
+--------
+
+Adım-08
+
+PULL:
+
+git status
+git pull --ff-only origin main
+
+--------
+
+Adım-09
+
+PUSH: Açıklama olarak güncel tarih-saat yazılacak. Aşağıdaki tarih-saat yalnızca örnektir.
+
+git status
+git add .
+git commit -m "2026-12-01 23:45"
+git push origin main
+
+--------
+
+Adım-10
+
+İsteğe bağlı inceleme: Yalnızca değişen satırları görmek istersen kullan. Günlük PULL/PUSH akışına dahil değildir.
+
+git diff

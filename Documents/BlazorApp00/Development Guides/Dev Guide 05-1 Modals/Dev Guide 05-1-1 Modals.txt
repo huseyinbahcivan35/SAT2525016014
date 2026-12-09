@@ -1,0 +1,19 @@
+Yönerge 05-1 - Modal işlemleri
+
+Kod ekleri: Dev Guide 05-1-0 Files
+
+Proje yapısı: Dev Guide 05-1-3 Project Structure.txt
+
+Adım-01: Modal sınıfları — Core/Modals içine ModalType.cs, ModalOptions.cs, ModalRequest.cs, ModalResult.cs ve ModalService.cs ekle.
+
+Adım-02: Modal bileşenleri — Components/XComponents içine XModal.razor ve XFormModal.cs ekle.
+
+Adım-03: Servisler — Program.cs.txt ekindeki using satırını dosyanın başına, ModalService kaydını builder.Build çağrısından önce ekle.
+
+Adım-04: İçe aktarmalar — _Imports.razor.txt içindeki using direktiflerini Components/_Imports.razor dosyasına ekle.
+
+Adım-05: Yerleşim — MainLayout.razor.txt içindeki XModal bileşenini Components/Layout/MainLayout.razor dosyasında en dıştaki page div öğesinin kapanışı ile blazor-error-ui div öğesinin arasına ekle.
+
+Adım-06: Öğrenci sayfası — Components/Pages/School içine Students_Modals.razor ekle.
+
+Adım-07: Menü — NavMenu.razor.txt bağlantısını Components/Layout/NavMenu.razor dosyasındaki nav öğesine ekle.

@@ -1,0 +1,5 @@
+{
+  "ExternalFileStorage": {
+    "RootPath": "../../Files/BlazorApp00A"
+  }
+}

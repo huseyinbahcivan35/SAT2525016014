@@ -1,0 +1,44 @@
+Yönerge 01-1 sonrası proje yapısı
+
+SAT2525016000/
+    .vscode/
+        launch.json
+        tasks.json
+    Documents/
+        Workspace/
+            Guides/
+        BlazorApp00/
+            Development Guides/
+            User Guides/
+            Reports & Presentations/
+    Projects/
+        BlazorApp00/
+            Components/
+                Account/
+                    Pages/
+                        Login.razor
+                        Register.razor
+                Layout/
+                    MainLayout.razor
+                    NavMenu.razor
+                Pages/
+                    Counter.razor
+                    Error.razor
+                    Home.razor
+                    Weather.razor
+                _Imports.razor
+                App.razor
+                Routes.razor
+            Data/
+                ApplicationDbContext.cs
+                ApplicationUser.cs
+            Migrations/
+                AppDb/
+                    ApplicationDbContextModelSnapshot.cs
+            wwwroot/
+            appsettings.Development.json
+            appsettings.json
+            Program.cs
+            BlazorApp00.csproj
+    Git Commands.txt
+    Workspace Structure.txt

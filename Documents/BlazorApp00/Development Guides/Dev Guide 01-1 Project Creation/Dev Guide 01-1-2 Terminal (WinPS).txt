@@ -1,0 +1,35 @@
+Yönerge 01-1 - Terminal komutları (WinPS)
+
+Adım-02 çalışma klasöründe çalıştırılır. Adım-03 ile Projects/BlazorApp00 proje klasörüne geçilir; sonraki komutlar bu klasörde çalıştırılır.
+
+Adım-02
+
+dotnet new blazor -n BlazorApp00 -o Projects/BlazorApp00 -f net8.0 --interactivity Server --all-interactive --auth Individual --use-local-db
+
+Adım-03
+
+Set-Location Projects/BlazorApp00
+
+Adım-06
+
+dotnet dev-certs https --trust
+
+Adım-07
+
+if (Test-Path Data/Migrations) { Remove-Item Data/Migrations -Recurse -Force }
+
+Adım-09
+
+dotnet build
+
+Adım-10
+
+dotnet ef migrations add Migration1 --context ApplicationDbContext --output-dir Migrations/AppDb
+
+Adım-11
+
+dotnet ef database update --context ApplicationDbContext
+
+Adım-12
+
+dotnet run --launch-profile https

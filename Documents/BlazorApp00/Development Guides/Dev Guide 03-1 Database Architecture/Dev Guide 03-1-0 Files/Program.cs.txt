@@ -1,0 +1,9 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using DbModels;
+using DbProviders;
+using UnitOfWorks;
+
+// Konum: connectionString tanımından sonra, builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddScoped<IUnitOfWork>(_ => UnitOfWork.Create(connectionString));
+builder.Services.AddScoped(typeof(IDbProvider<>), typeof(DbProvider<>));
+builder.Services.AddTransient(typeof(IDbModel<>), typeof(DbModel<>));

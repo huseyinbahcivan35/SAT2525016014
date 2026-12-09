@@ -1,0 +1,91 @@
+Yönergeleri uygulama
+
+01. Yönergelerdeki BlazorApp00 örnek projesini verilen proje adıyla tamamla. Aynı işlemleri kendi BlazorAppNN projen için de farklı bir konuda uygula; NN, öğrenci numaranın son iki basamağıdır. Kendi projen için proje/veritabanı adlarını, namespace ifadelerini, veri modellerini, dosya yollarını ve ilgili diğer adları uyarlayarak düzenle. Çalışma klasörü adında Workspace Guide 01 Structure içindeki öğrenci numarası kuralını izle.
+
+02. 01-1 yalnızca proje oluşturma ve şablonun Identity altyapısını kapsar; ApplicationDbContext ve kimlik migration işlemleri burada kalır.
+
+03. Önce Documents/Workspace/Guides altındaki Workspace Guide 01 Structure ile klasör düzenini, Workspace Guide 02 VS Code ile ortak .vscode klasörünü ve boş tasks.json/launch.json dosyalarını hazırla. Ardından Workspace Guide 03 Git yönergesini uygula; ana Git dosyası Workspace Guide 03-1 Git.txt, kurulum ve sürüm kontrolleri Workspace Guide 03-4 Installation.txt dosyasındadır. Ana çalışma klasöründe tek depo oluşturulur; her proje için yeniden depo oluşturulmaz. Tüm projelerin InitData klasörleri ve ortak Files klasörü içeriği (.gitkeep dahil) gönderime açıktır; bu klasörlerin ilk aşamada mevcut olması gerekmez.
+
+04. Okul sistemi 02-1 ile başlar: Department, Student, bunların ortak altyapısı, XDbContext ve okul migration işlemleri bu yönergede eklenir. Sonraki yönergeler okul sistemini genişletir.
+
+05. 02-1 içinde EF_Departments_Simple ve EF_Students_Simple, özel alt bileşen kullanmadan EF işlemlerini gösterir.
+
+06. 03-1 içinde Departments_Simple ve Students_Simple, GET/SET işlemlerinin DB (SP) -> UOW -> DbProvider -> DbModel -> UI ve ters yöndeki akışını gösterir.
+
+07. 04-1 içinde EF ve X alt bileşenleri oluşturulur; EF Simple ve DB Simple sayfalar korunarak ayrı adreslerde karşılaştırılır.
+
+08. Her geliştirme yönergesi, Dev Guide numarası ve İngilizce konu adıyla adlandırılmış ayrı bir klasördedir. İçerikler Türkçedir. İlk sayı ana konu numarası, ikinci sayı alt yönerge veya alternatif numarasıdır. Yönerge klasörü içindeki öğelerde üçüncü sayı kullanılır: 0 Files, 1 ana yönerge, 2 terminal, 3 proje yapısı; yardımcı yönergeler 4 ve sonrasıdır. Platform seçenekleri aynı numarayı paylaşır; Files içindeki dosya ve alt klasör adları korunur.
+
+09. Yönerge metni Dev Guide NN-N-1 Konu.txt, proje yapısı Dev Guide NN-N-3 Project Structure.txt dosyasındadır.
+
+10. Kod ekleri, aynı yönerge klasöründeki Dev Guide NN-N-0 Files klasöründedir.
+
+11. Örnek: Dev Guide 01-1 Project Creation/Dev Guide 01-1-0 Files. 10-1, 10-2, 14-1 ve 14-2 kendi numaralarıyla adlandırılır.
+
+12. Tam dosyalar gerçek uzantılarıyla verilir (.cs, .razor, .json, .js, .css, .resx, .sql vb.); Dockerfile gibi uzantısız tam dosyalar da kendi adıyla verilir. Ekle/yenile adımlarında dosyayı adını değiştirmeden belirtilen hedefe kopyala; eksik hedef klasörleri oluştur.
+
+13. Files klasöründeki .txt uzantılı kod ekleri yalnızca kısmi kod veya ayar içerir (Program.cs.txt, appsettings.json.txt, tasks.json.txt ve launch.json.txt gibi). Birleştir veya bölüm değiştirme adımlarında yalnızca bu ekin içeriğini mevcut dosyanın belirtilen bölümüne uygula; mevcut dosyanın tamamını bu ekle yenileme.
+
+14. Aynı dosya adı bir yönergede tam dosya, başka bir yönergede kod parçası olabilir: 02-1 içindeki XDbContext.cs tam dosyadır; 07-1 içindeki XDbContext.cs.txt mevcut sınıfa eklenecek parçadır.
+
+15. SQL betikleri her yönergenin Dev Guide NN-N-0 Files/_DbScripts alt klasöründe, doğrudan .sql uzantısıyla bulunur. SQL ekleri satırı kaynak klasörü gösterir; betikleri çalışma kökündeki DbScripts/BlazorApp00 klasörüne kopyala ve belirtilen veritabanında çalıştır.
+
+16. Core, Components ve InitData yolları Projects/BlazorApp00 proje klasörüne göredir; .vscode, DbScripts, Documents ve Files ana çalışma klasöründedir. SQL betiklerinin çalışma hedefi DbScripts/BlazorApp00, geliştirme yönergelerinin konumu Documents/BlazorApp00/Development Guides, uygulama kullanım kılavuzlarının konumu Documents/BlazorApp00/User Guides klasörüdür.
+
+17. Terminal komutları ortaksa Dev Guide NN-N-2 Terminal.txt kullanılır; platforma göre değişiyorsa Dev Guide NN-N-2 Terminal (Mac).txt, Dev Guide NN-N-2 Terminal (WinPS).txt ve Dev Guide NN-N-2 Terminal (WinCMD).txt dosyaları bulunur. Terminal dosyaları yönerge klasöründedir; Files klasöründe değildir. Komutları ilgili yönergede belirtilen çalışma konumunda çalıştır.
+
+18. Yönerge 01-1 proje oluşturma adımları tek ana yönerge dosyasındadır; Mac, WinPS ve WinCMD terminal komutları ayrı dosyalardadır.
+
+19. Kod ekleri, SQL ekleri, Terminal, Yardımcı yönerge ve Proje yapısı satırlarındaki dosya yolları, ilgili yönerge klasörüne göredir.
+
+20. SQL betiklerinde veritabanı BlazorApp00'dır; Yönerge 15-1'te kopya veritabanı BlazorApp00B ve USE master kullanılır.
+
+21. RootPath, ExternalFileStorage:RootPath ayarıyla seçilen kalıcı site köküdür; göreceli değerler proje klasörüne göre çözülür. Örnek yerel yol ../../Files/BlazorApp00A, Docker değeri Files olur; yerel yol Projects/BlazorApp00 konumundan çalışma kökündeki Files/BlazorApp00A klasörüne ulaşır. App_Data, Languages, Logs ve StaticFiles bu kökün altındadır. InitData yalnızca başlangıç kaynağıdır; servisler ve düzenleme ekranları kalıcı dosyaları kullanır.
+
+22. Menü JSON eklerindeki nesneleri mevcut dizinin köşeli parantezleri içine, nesnelerin arasına virgül koyarak ekle. Aynı id veya url mevcutsa ilgili nesneyi güncelle.
+
+23. 04-1: XComponents; 05-1: Modals; 06-1: StaticFiles; 07-1: Logs; 08-1: UserRole; 09-1: NavMenu; 10-1: RESX; 10-2: JSON; 11-1: API; 12-1: Upload; 13-1: Reports; 14-1: Chart.js; 14-2: ScottPlot; 15-1: Docker.
+
+24. 10-1 ve 10-2 yerelleştirme seçenekleridir; her biri tek başına uygulanabilir. 14-1 ve 14-2 grafik seçenekleridir; her biri tek başına uygulanabilir. İki seçenek birlikte uygulanırken ortak dosyaları aynı hedef yolunda tut; aynı using, servis, middleware ve script kayıtlarını bir kez ekle.
+
+25. Proje yapısı listelerinde 11-1 ve sonrasındaki ortak adımlar 10-2 dalını, 15-1 ise 10-2 ve 14-1 dallarını temel alır. Diğer seçeneklerin dosyaları kendi proje yapısı listelerinde gösterilir.
+
+26. Her projenin Documents altındaki klasöründe Reports & Presentations klasörü bulunur; proje sonuç raporu Word belgesi ve uygulama sunusu PowerPoint dosyası burada tutulur.
+
+27. 11-1 ve sonrasındaki API controller'ları [Authorize] ile korunur. ApiSessionState, App.razor ve Routes.razor üzerinden alınan kullanıcıya özel Identity çerezini ApiService isteklerine taşır. Bu servisi AddScoped olarak kaydet; SchoolApi istemcisinde UseCookies = false ve AllowAutoRedirect = false ayarlarını koru.
+
+Geliştirme yönergesi klasörleri (Documents/BlazorApp00/Development Guides)
+
+Dev Guide 01-1 Project Creation
+
+Dev Guide 02-1 Entity Framework
+
+Dev Guide 03-1 Database Architecture
+
+Dev Guide 04-1 Shared Components
+
+Dev Guide 05-1 Modals
+
+Dev Guide 06-1 Persistent Files
+
+Dev Guide 07-1 Logging
+
+Dev Guide 08-1 User and Role Management
+
+Dev Guide 09-1 Navigation and Authorization
+
+Dev Guide 10-1 Localization (RESX)
+
+Dev Guide 10-2 Localization (JSON)
+
+Dev Guide 11-1 API Services
+
+Dev Guide 12-1 File Upload
+
+Dev Guide 13-1 Reports
+
+Dev Guide 14-1 Charts (ChartJS)
+
+Dev Guide 14-2 Charts (ScottPlot)
+
+Dev Guide 15-1 Docker

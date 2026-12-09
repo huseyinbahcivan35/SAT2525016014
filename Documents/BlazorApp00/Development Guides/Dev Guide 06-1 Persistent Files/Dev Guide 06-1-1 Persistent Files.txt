@@ -1,0 +1,17 @@
+Yönerge 06-1 - Kalıcı dosyalar
+
+Kod ekleri: Dev Guide 06-1-0 Files
+
+Proje yapısı: Dev Guide 06-1-3 Project Structure.txt
+
+Adım-01: Dosya servisi — Core/FileStorage içine ExternalFileStorageService.cs ekle.
+
+Adım-02: Dosya ayarı — appsettings.json.txt ekindeki ExternalFileStorage bölümünü mevcut appsettings.json dosyasına ekle; RootPath değerini ../../Files/BlazorApp00A yap.
+
+Adım-03: Başlangıç klasörleri — Proje içinde InitData/App_Data ve InitData/Languages klasörlerini oluştur.
+
+Adım-04: Yayın ayarı — BlazorApp00.csproj.txt içindeki ItemGroup öğesini mevcut BlazorApp00.csproj dosyasının Project öğesine ekle.
+
+Adım-05: Servis kaydı — Program.cs.txt ekindeki AddSingleton satırını builder.Build çağrısından önce ekle.
+
+Adım-06: Statik yayın — Program.cs.txt ekindeki storage değişkenini ve UseStaticFiles bloğunu mevcut app.UseStaticFiles() çağrısının hemen sonrasına ekle.

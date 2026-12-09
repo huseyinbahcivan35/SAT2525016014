@@ -1,0 +1,23 @@
+Yönerge 02-1 - Terminal komutları (WinCMD)
+
+Bütün komutlar proje klasöründe çalıştırılır.
+
+Adım-01
+
+mkdir Core\Attributes Core\DbContexts Core\Entities\AbstractClasses Core\Entities\Interfaces Core\Entities\School Core\Enums Core\Extensions
+
+Adım-14
+
+dotnet build
+
+Adım-15
+
+dotnet ef migrations add Migration1 --context XDbContext --output-dir Migrations/XDb
+
+Adım-16
+
+dotnet ef database update --context XDbContext
+
+Adım-17
+
+dotnet run --launch-profile https

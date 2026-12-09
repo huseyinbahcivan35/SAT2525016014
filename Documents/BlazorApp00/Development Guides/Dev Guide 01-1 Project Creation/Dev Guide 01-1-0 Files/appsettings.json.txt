@@ -1,0 +1,1 @@
+"DefaultConnection": "Server=SQL_SUNUCU;Database=BlazorApp00;User Id=KULLANICI_ADI;Password=PAROLA;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True"

@@ -1,0 +1,2 @@
+@* Konum: en dıştaki page öğesinin kapanışından sonra. *@
+<XModal />

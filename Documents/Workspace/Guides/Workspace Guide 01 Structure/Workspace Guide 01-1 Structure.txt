@@ -1,0 +1,35 @@
+Çalışma klasörü yönergesi 01 - Çalışma klasörü yapısı
+
+Kapsam: BlazorApp00 projesi için ortak çalışma düzeninin hazırlanması.
+
+Dosya ekleri: Workspace Guide 01-0 Files
+
+Çalışma klasörü yapısı: Workspace Guide 01-0 Files/Workspace Structure.txt
+
+Bu yönerge BlazorApp00 projesini oluşturmadan önce uygulanır. Çalışma klasörünün adını, öğrenci numaranın tamamının başına SAT ekleyerek belirle. 2024 ve öncesinde tanımlanan öğrenci numaraları 2N25160NN biçiminde olduğundan klasör adı SAT2N25160NN; 2025 ve sonrasında tanımlanan numaralar 2N250160NN biçiminde olduğundan klasör adı SAT2N250160NN olur. Numaranın yazımını koru. Örneğin 2525016000 numaralı öğrencinin çalışma klasörü SAT2525016000 olur.
+
+Her öğrenci hem yönergelerdeki BlazorApp00 projesini hem de farklı bir konudaki kendi BlazorAppNN projesini yapar; NN, öğrenci numarasının son iki basamağıdır. Kendi projende BlazorApp00'daki yapıyı ve işlemleri seçtiğin konuya uyarla; Projects, DbScripts, Documents ve Files altında proje adına göre ayrı konumlar kullan. Yapı dosyasındaki BlazorAppNN ve ilişkili adlardaki NN yerine numaranın son iki basamağını yaz. Kendi projen için WorkPlan_BlazorApp00.txt dosyasını temel alarak yalnızca WorkPlan_BlazorAppNN.txt iş planını oluştur, görevleri kendi konuna uyarla ve bu dosyayı da çalışma kökünde tut. Aşağıdaki adımlar BlazorApp00 üzerinden anlatılır; aynı düzeni kendi projen için de uygula.
+
+Not: Daha önce tamamladığın bir adımı atlayıp sonraki adıma geç. Bir adım kısmen yapılmışsa yalnızca eksik işlemleri tamamla. Örneğin öğrenci numarana uygun SAT çalışma klasörü (SAT2525016000 gibi) zaten mevcutsa yeniden oluşturma; mevcut klasörü VS Code ile açıp devam et.
+
+Adım-01: Çalışma kökü ve iş planları — Yukarıdaki öğrenci numarası kuralına göre adlandırılmış ana çalışma klasörünü oluştur ve bu klasörü VS Code ile aç. Aşağıdaki kök yolların tamamı bu ana klasöre göredir. Verilen WorkPlan_BlazorApp00.txt ve WorkPlan_BlazorApp00_Existing_Project_Changes.txt dosyalarının ikisini de başlangıçta çalışma köküne yerleştir; dosya adlarını koru. BlazorApp00 projesine sıfırdan başlayacaksan ilk planı, eski yönergelerle hazırlanmış projeyi güncelleyeceksen değişiklik planını izle. Değişiklik planını uygulamayacaksan WorkPlan_BlazorApp00_Existing_Project_Changes.txt dosyasını çalışma klasöründen silebilirsin.
+
+Adım-02: Ortak klasörler — Kök dizinde DbScripts, Documents, Files ve Projects klasörlerini hazırla. _Other_Projects ve _Others klasörlerini bu tür içerikler gerektiğinde ekle.
+
+Adım-03: Proje — BlazorApp00 projesini Projects/BlazorApp00 altında tut; kaynak kod ve proje dosyası bu klasörün içinde bulunur. Projeyi kendi oluşturma yönergesindeki komutla hazırla.
+
+Adım-04: VS Code ayarları — Derleme ve çalıştırma ayarlarını ana çalışma klasöründeki .vscode altında tut. Klasör ve boş tasks.json/launch.json dosyaları Workspace Guide 02 VS Code yönergesinde hazırlanır; projeye özel kayıtlar ilgili geliştirme yönergesinde bu dosyalara eklenir.
+
+Adım-05: Veritabanı betikleri — BlazorApp00 projesine ait SQL çalışma dosyalarını DbScripts/BlazorApp00 altında tut. Geliştirme yönergelerinin _DbScripts ek klasörlerindeki betikler gerektiğinde buraya kopyalanır.
+
+Adım-06: Ortak yönergeler — Çalışma klasörünün tamamına ait yönergeleri Documents/Workspace/Guides altında tut. Bu yönerge ortak klasör düzenini anlatır.
+
+Adım-07: Proje belgeleri — Documents/BlazorApp00 altında Development Guides, User Guides ve Reports & Presentations klasörlerini hazırla. Development Guides geliştirme yönergelerini, User Guides uygulama kullanım kılavuzlarını, Reports & Presentations ise proje sonuç raporu Word belgesi ve uygulama sunusu PowerPoint dosyasını içerir.
+
+Adım-08: Kalıcı dosyalar — Uygulamanın kalıcı dosyalarını proje kaynak kodundan ayrı olarak Files altında tut. BlazorApp00 projesinin A ve B yayınları için Files/BlazorApp00A ve Files/BlazorApp00B kullanılır. App_Data, Languages, Logs ve StaticFiles ilgili yayın klasörünün altında, bunlara ihtiyaç duyan yönergeler uygulandıkça oluşur.
+
+Adım-09: Diğer içerikler — Yönergeler kapsamında yapılan projeler dışındaki yazılım projelerini _Other_Projects altında tut. Proje niteliğinde olmayan ders notları, sunumlar, SQL alıştırmaları ve yardımcı dosyaları _Others altında grupla.
+
+Adım-10: Yapı dosyası — Workspace Guide 01-0 Files içindeki Workspace Structure.txt dosyasını ana çalışma klasörüne kopyala. Çalışma klasörü adını SAT ve tam öğrenci numarandan oluşacak şekilde düzenle; BlazorApp00 adını koru. Bu dosyada çalışma düzenini açıklayan ana klasörler ve dosyalar gösterilir; diğer alt klasör ve dosyaların tamamını Workspace Structure.txt dosyasında göstermeye gerek yoktur. Ağaçta Development Guides altında yalnızca ilk yönerge, User Guides altında ilk örnek dosya gösterilir. Parantez içindeki açıklama satırları, bu içeriklerin yerleştirileceği klasörleri belirtir.
+
+Adım-11: Son kontrol — BlazorApp00 kaynak kodunun Projects, SQL betiklerinin DbScripts, proje belgelerinin Documents ve kalıcı dosyaların Files altında olduğunu kontrol et. WorkPlan_BlazorApp00.txt ve uyguluyorsan WorkPlan_BlazorApp00_Existing_Project_Changes.txt dosyaları doğrudan çalışma kökünde bulunmalıdır. Sonraki yönergelerde proje klasörü ifadesi Projects altındaki ilgili uygulama klasörünü belirtir. Henüz kullanılmayan alt klasörlerin veya örnek dosyaların tamamının ilk aşamada mevcut olması gerekmez.

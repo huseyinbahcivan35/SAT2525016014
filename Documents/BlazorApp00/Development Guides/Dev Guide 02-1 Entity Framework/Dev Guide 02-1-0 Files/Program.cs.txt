@@ -1,0 +1,7 @@
+// Konum: Program.cs dosyasının başındaki using bildirimleri.
+using DbContexts;
+
+// Konum: ApplicationDbContext servis kaydından sonra,
+// AddDatabaseDeveloperPageExceptionFilter çağrısından önce.
+builder.Services.AddDbContextFactory<XDbContext>(options =>
+    options.UseSqlServer(connectionString));

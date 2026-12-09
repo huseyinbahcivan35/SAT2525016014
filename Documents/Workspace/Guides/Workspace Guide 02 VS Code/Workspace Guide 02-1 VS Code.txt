@@ -1,0 +1,21 @@
+Çalışma klasörü yönergesi 02 - VS Code klasör ve dosyaları
+
+Kapsam: Ana çalışma klasöründe ortak .vscode klasörünün ve boş ayar dosyalarının hazırlanması.
+
+Dosya ekleri: Workspace Guide 02-0 Files
+
+Ön koşul: Workspace Guide 01 Structure yönergesine göre hazırlanmış çalışma klasörü.
+
+Bu yönergedeki tasks.json ve launch.json dosyaları yalnızca üst yapı ve boş dizileri içerir; herhangi bir projeye ait kayıt içermez. Proje kayıtları ilgili geliştirme yönergesinde bu dizilere eklenir.
+
+Adım-01: Çalışma konumu — VS Code ile ana çalışma klasörünü aç. .vscode, Projects ile aynı düzeyde bulunur; proje klasörünün içine yerleştirilmez.
+
+Adım-02: Ayar klasörü — Ana çalışma klasöründe .vscode klasörünü oluştur; zaten varsa mevcut klasörü kullan.
+
+Adım-03: Derleme dosyası — Workspace Guide 02-0 Files/tasks.json dosyasını .vscode/tasks.json olarak kopyala. Bu dosya version değerini ve boş tasks dizisini içerir. Dosya zaten varsa mevcut proje kayıtlarını koru; boş şablonla üzerine yazma.
+
+Adım-04: Çalıştırma dosyası — Workspace Guide 02-0 Files/launch.json dosyasını .vscode/launch.json olarak kopyala. Bu dosya version değerini ve boş configurations dizisini içerir. Dosya zaten varsa mevcut proje kayıtlarını koru; boş şablonla üzerine yazma.
+
+Adım-05: Proje kayıtları — Bir proje eklendiğinde ilgili geliştirme yönergesindeki tasks.json.txt nesnesini tasks dizisine, launch.json.txt nesnesini configurations dizisine ekle. Açıklama başlıklarını JSON dosyalarına kopyalama. Dizide başka nesneler varsa aralarına virgül koy; aynı proje kaydı varsa onu güncelle.
+
+Adım-06: Son kontrol — tasks.json dosyasında version değeri 2.0.0, launch.json dosyasında 0.2.0 olsun. İlk hazırlıkta diziler boştur; proje bilgileri eklendiğinde mevcut nesneler korunur. launch içindeki preLaunchTask değeri, ilgili task kaydının label değeriyle aynı olmalıdır.

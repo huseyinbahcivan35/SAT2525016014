@@ -1,0 +1,13 @@
+@* Konum: nav öğesinin içindeki bağlantı listesi. *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="ef_departments_simple">
+        EF Bölümler (Simple)
+    </NavLink>
+</div>
+<div class="nav-item px-3">
+    <NavLink class="nav-link"
+             href="ef_students_simple">
+        EF Öğrenciler (Simple)
+    </NavLink>
+</div>

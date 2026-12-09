@@ -1,0 +1,25 @@
+VS Code tasks.json dosyasının tasks dizisine eklenecek BlazorApp00 proje kaydı
+
+Aşağıdaki nesneyi ana çalışma klasöründeki .vscode/tasks.json dosyasının tasks dizisine ekle; aynı label değerine sahip kayıt varsa onu güncelle. Bu açıklama başlığını JSON dosyasına kopyalama.
+
+{
+    "label": "BlazorApp00: Derle",
+    "type": "process",
+    "command": "dotnet",
+    "args": [
+        "build",
+        "${workspaceFolder}/Projects/BlazorApp00/BlazorApp00.csproj",
+        "--configuration",
+        "Debug",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+    ],
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
+    "problemMatcher": "$msCompile",
+    "group": {
+        "kind": "build",
+        "isDefault": false
+    }
+}

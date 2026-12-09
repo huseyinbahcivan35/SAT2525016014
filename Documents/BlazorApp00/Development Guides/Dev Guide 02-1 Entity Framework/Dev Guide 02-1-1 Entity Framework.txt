@@ -1,0 +1,47 @@
+Yönerge 02-1 - Entity Framework ve okul sistemi
+
+Proje: BlazorApp00
+
+Kod ekleri: Dev Guide 02-1-0 Files
+
+Terminal: Dev Guide 02-1-2 Terminal (Mac).txt, Dev Guide 02-1-2 Terminal (WinPS).txt, Dev Guide 02-1-2 Terminal (WinCMD).txt
+
+Proje yapısı: Dev Guide 02-1-3 Project Structure.txt
+
+Ön koşullar: 01-1. ApplicationDbContext ve kimlik tabloları hazırlanmış olmalıdır.
+
+Kapsam: Okul sistemi bu yönergede başlar. Department, Student ve XDbContext eklenir; sonraki yönergeler bu okul yapısını genişletir. ApplicationDbContext, 01-1 yönergesindeki haliyle korunur. EF işlemleri özel alt bileşen kullanmadan Simple sayfaların içinde yazılır; EFTable ve diğer ortak EF bileşenleri 04-1 yönergesinde oluşturulur.
+
+Adım-01: Core — BlazorApp00 klasöründe terminal komutuyla okul altyapısının Core alt klasörlerini oluştur.
+
+Adım-02: Nitelikler — Core/Attributes içine ColorAttribute.cs, DisplayTextAttribute.cs ve SymbolAttribute.cs ekle.
+
+Adım-03: Arayüzler — Core/Entities/Interfaces içine IBaseEntity.cs, IBaseEntityCreated.cs, IBaseEntityName.cs ve IBaseEntityFirstAndLastName.cs ekle.
+
+Adım-04: Temel sınıf — Core/Entities/AbstractClasses içine BaseEntityCreated.cs ekle.
+
+Adım-05: Okul modelleri — Core/Entities/School içine Department.cs ve Student.cs ekle.
+
+Adım-06: Enumlar — Core/Enums içine Gender.cs ve Operation.cs ekle.
+
+Adım-07: Uzantılar — Core/Extensions içine EnumExtensions.cs ekle.
+
+Adım-08: Okul veri bağlamı — Core/DbContexts içine XDbContext.cs ekle. XDbContext, School şemasındaki Department ve Student tablolarını yönetir.
+
+Adım-09: Servis — Program.cs.txt ekindeki using satırını dosyanın başına, XDbContext fabrika kaydını ApplicationDbContext servis kaydından sonra ekle. 01-1 yönergesinde ayarlanan DefaultConnection bağlantısını kullan; ApplicationDbContext kaydını koru.
+
+Adım-10: Simple EF sayfaları — Components/Pages/School/EF içine EF_Departments_Simple.razor ve EF_Students_Simple.razor ekle. Filtre, sıralama, sayfalama, tablo ve kayıt formu her sayfanın içinde doğrudan yazılır; EFTable, EFColumn ve EFQuery kullanılmaz.
+
+Adım-11: Menü — NavMenu_EF.razor.txt bağlantılarını Components/Layout/NavMenu.razor dosyasındaki nav öğesine ekle.
+
+Adım-12: EF okuma — Sayfalardaki LoadAsync metodunda AsNoTracking, Where, OrderBy, CountAsync, Skip, Take ve ToListAsync akışını incele. Öğrenci sayfasında Include ile bölüm adının yüklenmesini karşılaştır.
+
+Adım-13: EF yazma — Aynı sayfadaki SaveAsync metodunda Add, alan güncelleme, Remove ve SaveChangesAsync işlemlerini incele. Her işlem kendi XDbContext örneğini oluşturur.
+
+Adım-14: Derleme — Dosya ve kod eklemeleri tamamlandıktan sonra BlazorApp00 klasöründe dotnet build çalıştır.
+
+Adım-15: Okul migration — XDbContext için Migrations/XDb altında Migration1 oluştur. ApplicationDbContext için yeniden migration oluşturma.
+
+Adım-16: Okul tabloları — XDbContext migration'larını aynı BlazorApp00 veritabanına uygula; mevcut kimlik tablolarını koru.
+
+Adım-17: Çalıştırma — Terminal komutuyla projeyi başlat; proje adına göre belirlediğin HTTPS portunu kullanarak /ef_departments_simple ve /ef_students_simple adreslerinde bölüm ve öğrenci işlemlerini kontrol et. HTTPS portu BlazorApp00 için 7200, BlazorApp99 için 7299 olur.

@@ -1,0 +1,56 @@
+Çalışma klasör yapısı
+
+SAT2525016014/
+├── .vscode/
+│   ├── launch.json
+│   └── tasks.json
+├── DbScripts/
+│   ├── BlazorApp00/
+│   └── BlazorApp14/
+├── Documents/
+│   ├── Workspace/
+│   │   └── Guides/
+│   │       ├── Workspace Guide 01 Structure/
+│   │       ├── Workspace Guide 02 VS Code/
+│   │       ├── Workspace Guide 03 Git/
+│   │       └── (Diğer yönerge klasörleri)
+│   ├── BlazorApp00/
+│   │   ├── Development Guides/
+│   │   │   ├── Dev Guide 01-1 Project Creation/
+│   │   │   └── (Diğer yönerge klasörleri)
+│   │   ├── User Guides/
+│   │   │   ├── User Guide 00 Overview.txt
+│   │   │   └── (Diğer kullanım kılavuzu dosyaları)
+│   │   └── Reports & Presentations/
+│   │       ├── BlazorApp00 Final Report.docx
+│   │       ├── BlazorApp00 Presentation.pptx
+│   │       └── (Diğer rapor ve sunum dosyaları)
+│   └── BlazorApp14/
+│       ├── Development Guides/
+│       │   ├── Dev Guide 01-1 Project Creation/
+│       │   └── (Diğer yönerge klasörleri)
+│       ├── User Guides/
+│       │   ├── User Guide 00 Overview.txt
+│       │   └── (Diğer kullanım kılavuzu dosyaları)
+│       └── Reports & Presentations/
+│           ├── BlazorApp14 Final Report.docx
+│           ├── BlazorApp14 Presentation.pptx
+│           └── (Diğer rapor ve sunum dosyaları)
+├── Files/
+│   ├── BlazorApp00A/
+│   ├── BlazorApp00B/
+│   ├── BlazorApp14A/
+│   └── BlazorApp14B/
+├── Projects/
+│   ├── BlazorApp00/
+│   └── BlazorApp14/
+├── _Other_Projects/
+│   └── (Yönerge dışındaki yazılım projeleri)
+├── _Others/
+│   └── (Diğer klasör ve dosyalar)
+├── .gitignore
+├── Git Commands.txt
+├── WorkPlan_BlazorApp00.txt
+├── WorkPlan_BlazorApp00_Existing_Project_Changes.txt
+├── WorkPlan_BlazorApp14.txt
+└── Workspace Structure.txt

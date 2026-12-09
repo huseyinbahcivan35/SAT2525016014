@@ -1,0 +1,47 @@
+Çalışma klasörü yönergesi 03 - Git ve GitHub
+
+Git, dosyalardaki değişiklikleri ve sürüm geçmişini bilgisayarında takip eden sürüm kontrol aracıdır; internet olmadan da kullanılabilir.
+
+GitHub, Git depolarını internet üzerinde saklamayı ve başkalarıyla paylaşarak birlikte çalışmayı sağlayan platformdur. Git ile yerelde kaydettiğin değişiklikleri push ile GitHub'a gönderir, uzaktaki değişiklikleri pull ile alırsın.
+
+Kapsam: Ana çalışma klasöründeki tüm projeler ve ortak dosyalar.
+
+Kod ekleri: Workspace Guide 03-0 Files
+
+Terminal: Workspace Guide 03-2 Terminal.txt
+
+Yardımcı yönerge: Workspace Guide 03-4 Installation.txt
+
+Çalışma klasörü yapısı: Workspace Guide 03-3 Structure.txt
+
+Mac, Windows CMD ve Windows PowerShell için adımlar ve ana terminal komutları aynıdır.
+
+Komutları ana çalışma klasöründe çalıştır. Git deposu burada bir kez oluşturulur; Projects, Documents, DbScripts, Files, _Other_Projects ve _Others gibi alt klasörlerdeki dosyalar aynı depo kapsamında yönetilir.
+
+Terminal dosyasındaki AD_SOYAD ve EMAIL_ADRESI alanlarını kendi bilgilerinle değiştir. DEPO_ADI, mutlaka SAT öneki ile tam öğrenci numarandan oluşmalı ve çalışma klasörünün adıyla aynı olmalıdır. Kayıt yılın 2024 veya öncesiyse SAT2N25160NN, 2025 veya sonrasıysa SAT2N250160NN biçimini kullan. Numaranın yazımını koru. Örneğin öğrenci numaran 2525016000 ise depo adın SAT2525016000 olmalıdır. Depo, oturum açtığın GitHub hesabında oluşturulur.
+
+Git ve GitHub depo kurulumunu daha önce tamamladıysan Adım-08–09 ile devam et. Yeni depo için Adım-02–07 bir kez uygulanır; Adım-06 isteğe bağlıdır. Sonraki çalışmalarda Adım-08–09 kullanılır. Adım-10 yalnızca isteğe bağlı inceleme içindir.
+
+Adım-01: Ön koşullar — Önce ../Workspace Guide 01 Structure/Workspace Guide 01-1 Structure.txt ve ../Workspace Guide 02 VS Code/Workspace Guide 02-1 VS Code.txt yönergelerini, ardından Workspace Guide 03-4 Installation.txt yardımcı yönergesini tamamla. GitHub hesabın yoksa https://github.com/signup adresinden oluştur. VS Code ile çalışma klasörünü aç ve burada bir terminal başlat.
+
+Adım-02: Oturum açma — Terminal dosyasındaki komutla GitHub hesabına tarayıcı üzerinden giriş yap. Git için GitHub kimlik doğrulamasını ayarla ve oturumu kontrol et.
+
+Adım-03: Ad-soyad ve e-posta — Git kayıtlarında kullanılacak ad-soyad ve GitHub hesabındaki e-posta adresini belirt. --global ayarları bu bilgisayardaki tüm Git depolarında geçerlidir.
+
+Adım-04: Yerel depo — Git deposunu main dalıyla başlat. Workspace Guide 03-0 Files içindeki .gitignore ve Git Commands.txt dosyalarını ana çalışma klasörüne kopyala. .gitignore zaten varsa eksik kuralları mevcut dosyaya ekle. Workspace Structure.txt dosyası Workspace Guide 01 Structure yönergesinde hazırlanmıştır. Proje adından bağımsız olarak tüm projelerin InitData klasörleri ve proje dışındaki Files klasörü, içlerindeki .gitkeep dosyalarıyla birlikte gönderime açıktır. Bu klasörler henüz oluşmamış olabilir; oluştuklarında kurallar geçerli olur.
+
+Adım-05: GitHub deposu — Yukarıdaki zorunlu öğrenci numarası kuralına göre belirlediğin DEPO_ADI ile özel bir depo oluştur ve mevcut yerel depoya origin adıyla bağla. --source=. bulunduğun yerel depoyu, --remote=origin bağlantının adını belirtir; ayrıca git remote add çalıştırma.
+
+Adım-06: Depo kontrolü (isteğe bağlı) — Yerel durumu, origin adresini ve GitHub deposunun adını/adresini görmek istersen kontrol komutlarını çalıştır. Bu adım atlanabilir.
+
+Adım-07: İlk gönderim — status ile durumu kontrol et; add ile dosyaları hazırla, açıklaması güncel tarih-saat olan ilk commit kaydını oluştur ve main dalını GitHub'a gönder. İlk push işleminde -u kullanılır.
+
+Adım-08: PULL — Her çalışmanın başında status ile durumu kontrol et. Yerelde kaydedilmemiş değişiklik yokken pull ile uzak depodaki güncellemeleri al. Akış: status -> pull.
+
+Adım-09: PUSH — Çalışma klasöründeki projelerde ve ortak dosyalarda yaptığın değişiklikleri kaydet. Akış: status -> add -> commit -> push. Commit açıklamasına güncel tarih-saat yaz; örnek: "2026-12-01 23:45". Bu örneği her gönderimde kendi güncel tarih-saatinle değiştir. Değişiklik yoksa commit ve push gerekmez.
+
+Adım-10: İsteğe bağlı inceleme — Yalnızca değişen satırları görmek istersen git diff çalıştır. Bu adım zorunlu değildir; günlük PULL ve PUSH akışlarında kullanılmaz.
+
+Files klasörünün içeriği gönderime açıktır; bu yönergede boyut sınırı uygulanmaz.
+
+Başvuru: https://git-scm.com/docs/gitignore

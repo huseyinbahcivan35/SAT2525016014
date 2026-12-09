@@ -1,0 +1,56 @@
+Çalışma klasörü yönergesi 03 - Yardımcı yönerge: Git ve GitHub CLI kurulumu
+
+Ana Git yönergesine başlamadan önce bu yardımcı yönergeyi tamamla.
+
+Kurulum ve sürüm kontrolleri bu dosyadadır. Sadece kullandığın işletim sisteminin kurulum bölümünü uygula; zaten çalışan araçları yeniden kurma.
+
+Adım-01: Kontrol — VS Code terminalinde Git ve GitHub CLI sürümlerini kontrol et. İki komut da sürüm bilgisi gösteriyorsa Adım-03'e geç.
+
+git --version
+gh --version
+
+Adım-02: (Mac) — Homebrew sürümünü kontrol et. Kurulu değilse aşağıdaki kurulum komutunu çalıştır; sonunda gösterilen Next steps adımlarını uygula. Ardından eksik olan Git ve GitHub CLI araçlarını kur.
+
+brew --version
+
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+brew install git
+brew install gh
+
+Adım-02: (Windows CMD veya PowerShell) — WinGet sürümünü kontrol et.
+
+winget --version
+
+WinGet bulunamazsa Başlat menüsünden Komut İstemi (CMD) veya PowerShell ara; Yönetici olarak çalıştır seçeneğiyle harici bir pencere aç ve aşağıdaki komutu çalıştır. Komut iki terminalde de kullanılabilir; Microsoft.WinGet.Client modülünü kurar ve WinGet kurulumunu tamamlar.
+
+powershell -NoProfile -Command "Install-PackageProvider -Name NuGet -Force | Out-Null; Install-Module -Name Microsoft.WinGet.Client -Force -Repository PSGallery; Repair-WinGetPackageManager -AllUsers"
+
+WinGet kurulumu tamamlanınca harici yönetici penceresini kapat. VS Code'u tamamen kapatıp normal şekilde yeniden aç; VS Code terminalinde WinGet sürümünü doğrula ve eksik olan araçları kur.
+
+winget --version
+winget install --id Git.Git -e --source winget
+winget install --id GitHub.cli -e --source winget
+
+Adım-03: Son kontrol — Kurulum yaptıysan VS Code'u tamamen kapatıp yeniden aç. Yeni terminalde iki sürüm komutunu çalıştır; ikisi de sürüm bilgisi gösterdiğinde Workspace Guide 03-1 Git.txt dosyasına dön.
+
+git --version
+gh --version
+
+Resmî kurulum kaynakları:
+
+Git: https://git-scm.com/install/
+
+Homebrew: https://brew.sh/
+
+GitHub CLI: https://github.com/cli/cli#installation
+
+WinGet: https://learn.microsoft.com/en-us/windows/package-manager/winget/
+
+Ana komutların başvuru kaynakları:
+
+https://cli.github.com/manual/gh_auth_login
+
+https://cli.github.com/manual/gh_repo_create
+
+https://git-scm.com/docs/git-pull

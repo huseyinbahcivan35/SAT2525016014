@@ -1,0 +1,8 @@
+@* Konum: EF bölümünden sonra mevcut nav bağlantılarına ekle. *@
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="departments-simple">Bölümler (Simple)</NavLink>
+</div>
+
+<div class="nav-item px-3">
+    <NavLink class="nav-link" href="students-simple">Öğrenciler (Simple)</NavLink>
+</div>

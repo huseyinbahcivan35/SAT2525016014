@@ -1,22 +1,39 @@
 {
-    "version": "0.2.0",
-    "configurations": [
-        {
-            "name": "BlazorApp",
-            "type": "coreclr",
-            "request": "launch",
-            "preLaunchTask": "BlazorApp: Derle",
-            "program": "${workspaceFolder}/BlazorApp/bin/Debug/net8.0/BlazorApp.dll",
-            "cwd": "${workspaceFolder}/BlazorApp",
-            "args": [],
-            "stopAtEntry": false,
-            "console": "internalConsole",
-            "launchSettingsProfile": "https",
-            "launchSettingsFilePath": "${workspaceFolder}/BlazorApp/Properties/launchSettings.json",
-            "serverReadyAction": {
-                "action": "openExternally",
-                "pattern": "\\bNow listening on:\\s+(https://\\S+)"
-            }
-        }
-    ]
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "BlazorApp",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "BlazorApp: Derle",
+      "program": "${workspaceFolder}/_Other_Projects/BlazorApp/bin/Debug/net8.0/BlazorApp.dll",
+      "cwd": "${workspaceFolder}/_Other_Projects/BlazorApp",
+      "args": [],
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "launchSettingsProfile": "https",
+      "launchSettingsFilePath": "${workspaceFolder}/_Other_Projects/BlazorApp/Properties/launchSettings.json",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https://\\S+)"
+      }
+    },
+    {
+      "name": "BlazorApp00",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "BlazorApp00: Derle",
+      "program": "${workspaceFolder}/Projects/BlazorApp00/bin/Debug/net8.0/BlazorApp00.dll",
+      "cwd": "${workspaceFolder}/Projects/BlazorApp00",
+      "args": [],
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "launchSettingsProfile": "https",
+      "launchSettingsFilePath": "${workspaceFolder}/Projects/BlazorApp00/Properties/launchSettings.json",
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https://\\S+)"
+      }
+    }
+  ]
 }

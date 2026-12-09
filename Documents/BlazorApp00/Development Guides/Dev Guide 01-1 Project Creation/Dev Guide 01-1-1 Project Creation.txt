@@ -1,0 +1,39 @@
+Yönerge 01-1 - Proje oluşturma
+
+Proje: BlazorApp00
+
+Kod ekleri: Dev Guide 01-1-0 Files
+
+Terminal: Dev Guide 01-1-2 Terminal (Mac).txt, Dev Guide 01-1-2 Terminal (WinCMD).txt, Dev Guide 01-1-2 Terminal (WinPS).txt
+
+Proje yapısı: Dev Guide 01-1-3 Project Structure.txt
+
+Mac, Windows CMD ve Windows PowerShell için uygulama adımları ortaktır; komutları işletim sistemine uygun terminal dosyasından çalıştır.
+
+Kapsam: Temel Blazor projesi ve şablonun Identity altyapısı. ApplicationDbContext bu yönergede hazırlanır; okul modelleri ve XDbContext, 02-1 yönergesinde eklenir.
+
+Adım-01: Hazırlık — Workspace Guide 01 Structure ve Workspace Guide 02 VS Code yönergelerine göre hazırlanmış ana çalışma klasörünü VS Code ile aç. .NET 8 SDK, dotnet-ef 8, C# eklentisi ve SQL Server hazır olsun. Çalışma klasöründe global.json varsa sil.
+
+Adım-02: Proje — Terminal komutuyla BlazorApp00 projesini çalışma klasöründeki Projects/BlazorApp00 konumunda oluştur; Projects klasörü yoksa komutla birlikte oluşturulur.
+
+Adım-03: Konum — Projects/BlazorApp00 proje klasörüne geç. Sonraki terminal komutlarını burada çalıştır.
+
+Adım-04: VS Code — tasks.json.txt içindeki proje nesnesini mevcut .vscode/tasks.json dosyasının tasks dizisine; launch.json.txt içindeki nesneyi .vscode/launch.json dosyasının configurations dizisine ekle. Eklerin başındaki açıklamaları kopyalama; aynı BlazorApp00 kaydı varsa güncelle.
+
+Adım-05: Portlar — Portları proje adının son iki basamağına göre belirle: HTTPS için 72NN, HTTP için 52NN kullan. BlazorApp00 için 7200 ve 5200, BlazorApp99 için 7299 ve 5299 olur. Properties/launchSettings.json içinde https profilinin applicationUrl değerini kendi HTTPS ve HTTP adreslerinle, http profilinin değerini kendi HTTP adresinle düzenle. BlazorApp00 örneğinde bu değerler sırasıyla https://localhost:7200;http://localhost:5200 ve http://localhost:5200 olur.
+
+Sonraki yönergelerde bu portları kullanan adres ve ayarları da kendi projenin portlarına göre güncelle.
+
+Adım-06: Sertifika — Terminal komutuyla geliştirme sertifikasına güven ver.
+
+Adım-07: Şablon migration — Yeni projenin henüz uygulanmamış Data/Migrations klasörünü kaldır.
+
+Adım-08: Bağlantı — appsettings.json.txt ekini mevcut ConnectionStrings bölümüne birleştir. Veritabanı adı BlazorApp00 olsun; sunucu, kullanıcı adı ve parolayı kendi SQL Server bilgilerinle doldur. ApplicationDbContext bu bağlantıyı kullanır.
+
+Adım-09: Derleme — BlazorApp00 klasöründe dotnet build çalıştır.
+
+Adım-10: Kimlik migration — ApplicationDbContext için Migrations/AppDb altında Migration1 oluştur.
+
+Adım-11: Kimlik tabloları — ApplicationDbContext migration'larını veritabanına uygula.
+
+Adım-12: Çalıştırma — Terminal komutuyla projeyi başlat; belirlediğin HTTPS adresinde ana sayfanın ve şablonun hesap sayfalarının açıldığını kontrol et.

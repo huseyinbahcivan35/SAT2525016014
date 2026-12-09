@@ -1,6 +1,15 @@
-﻿bin/
+﻿# Paylaşılan başlangıç ve uygulama dosyaları (.gitkeep dahil)
+!**/InitData/
+!**/InitData/**
+!/Files/
+!/Files/**
+
+# Derleme çıktıları ve yerel dosyalar
+bin/
 obj/
 .vs/
 .DS_Store
 *.user
 *.suo
+.env
+.env.*

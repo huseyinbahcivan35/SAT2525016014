@@ -1,0 +1,15 @@
+Git yönergesi sonrası çalışma klasörü
+
+Ana klasör düzeni ../Workspace Guide 01 Structure/Workspace Guide 01-0 Files/Workspace Structure.txt dosyasında gösterilir.
+
+Git yönergesi bu yapıya aşağıdaki öğeleri ekler:
+
+CALISMA_KLASORU/
+    .git/
+    .gitignore
+    Git Commands.txt
+    Workspace Structure.txt
+
+Workspace Structure.txt, Workspace Guide 01 Structure yönergesinden gelir. .gitignore ve Git Commands.txt, bu yönergenin Workspace Guide 03-0 Files klasöründen kopyalanır.
+
+Git deposu ana çalışma klasörünün tamamı için bir kez oluşturulur. .git yerel geçmişi tutar; GitHub deposuna gönderilmez.

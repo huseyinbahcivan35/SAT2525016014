@@ -1,0 +1,7 @@
+// Konum: builder.Build() çağrısından önceki servis kayıtları.
+// Statik dosyalar ve kalıcı uygulama verileri
+builder.Services.AddSingleton<FileStorage.ExternalFileStorageService>();
+
+// Konum: app.UseStaticFiles() çağrısından hemen sonra.
+var storage = app.Services.GetRequiredService<FileStorage.ExternalFileStorageService>();
+app.UseStaticFiles(new StaticFileOptions { FileProvider = storage.Provider, RequestPath = FileStorage.ExternalFileStorageService.RequestPath });

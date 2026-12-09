@@ -1,0 +1,31 @@
+# DEPO_ADI zorunlu olarak SAT + tam öğrenci numarasıdır; çalışma klasörü adıyla aynı olmalıdır.
+# Kayıt yılı 2024 ve öncesi: SAT2N25160NN
+# Kayıt yılı 2025 ve sonrası: SAT2N250160NN
+# Depo oluşturma komutundaki DEPO_ADI alanını bu kurala göre değiştir.
+
+# pull
+git pull --ff-only origin main
+
+# push
+git status
+git add .
+git commit -m "2026-12-01 00:00"
+git push origin main
+
+
+----------------
+#auth login
+gh auth login --hostname github.com --git-protocol https --web
+git init
+git config user.name "2525016000"
+git config user.email "2525016000@ogr.cbu.edu.tr"
+
+#gitignore
+printf '%s\n' 'bin/' 'obj/' '.vs/' '.DS_Store' '*.user' '*.suo' > .gitignore
+
+#depo oluşturma ve ilk yükleme
+git add .
+git commit -m "ilk kayit"
+git branch -M main
+gh repo create DEPO_ADI --private --source=. --remote=origin
+git push -u origin main

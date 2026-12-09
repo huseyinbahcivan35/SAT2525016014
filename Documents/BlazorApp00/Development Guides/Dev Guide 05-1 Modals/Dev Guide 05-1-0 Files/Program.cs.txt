@@ -1,0 +1,5 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using Modals;
+
+// Konum: builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddScoped<ModalService>();

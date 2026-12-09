@@ -1,0 +1,18 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using Logging;
+
+// Konum: XDbContext sınıfındaki DbSet özellikleri.
+public DbSet<LogEntryDb> Logs { get; set; }
+public DbSet<LogEntryTrigger> LogsTrigger { get; set; }
+
+// Konum: OnModelCreating metodundaki tablo eşlemeleri.
+modelBuilder.Entity<LogEntryDb>().ToTable("Logs", "dbo", table => table.ExcludeFromMigrations());
+modelBuilder.Entity<LogEntryDb>().Property(log => log.Level).HasMaxLength(20);
+modelBuilder.Entity<LogEntryDb>().Property(log => log.Category).HasMaxLength(100);
+modelBuilder.Entity<LogEntryDb>().Property(log => log.Operation).HasMaxLength(20);
+modelBuilder.Entity<LogEntryTrigger>().ToTable("Logs_Trigger", "dbo", table => table.ExcludeFromMigrations());
+modelBuilder.Entity<LogEntryTrigger>().Property(log => log.Operation).IsUnicode(false);
+
+// Konum: OnModelCreating metodundaki Student tablo eşlemesi.
+modelBuilder.Entity<Student>().ToTable("Student", "School",
+    table => table.UseSqlOutputClause(false));

@@ -1,0 +1,11 @@
+// Konum: dosyanın başındaki using bildirimleri.
+using Logging;
+
+// Konum: builder.Build çağrısından önceki servis kayıtları.
+builder.Services.AddSingleton<FileLogger>();
+
+builder.Services.AddScoped<DbLogger>();
+
+builder.Services.AddScoped<LogService>();
+
+builder.Services.AddScoped<LogReader>();

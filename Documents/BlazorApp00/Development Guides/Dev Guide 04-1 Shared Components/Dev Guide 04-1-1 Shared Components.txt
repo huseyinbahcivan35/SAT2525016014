@@ -1,0 +1,45 @@
+Yönerge 04-1 - Ortak alt bileşenler ve kullanımları
+
+Kod ekleri: Dev Guide 04-1-0 Files
+
+Proje yapısı: Dev Guide 04-1-3 Project Structure.txt
+
+Ön koşullar: 03-1. EF Simple ve DB Simple sayfaları çalışır durumda olmalıdır.
+
+Kapsam: 02-1 ve 03-1 yönergelerindeki tek sayfalık arayüzleri ortak alt bileşenlere ayır. EF_Departments_Simple.razor, EF_Students_Simple.razor, Departments_Simple.razor ve Students_Simple.razor dosyalarını koru; yeni sayfalar farklı ad ve adreslerle eklenir.
+
+EF: EFModel + EFFilter, EFSort, EFPager, EFTable
+
+DB (SP): DbModel + XFilter, XSort, XPager, XTable ve XForm
+
+Filtre, sıralama ve sayfalama bileşenleri ortak modeldeki ölçütleri değiştirir ve OnChanged ile listeyi yeniletir. EFTable, ReloadAsync ve OnStateChanged ile EF liste durumunu diğer bileşenlerle paylaşır.
+
+Adım-01: EF ortak sınıfları — Core/EFClasses içine EFColumn.cs, EFQuery.cs ve EFModel.cs ekle. EFModel, EF alt bileşenlerinin ortak liste ve sorgu durumunu tutar.
+
+Adım-02: EF alt bileşenleri — Components/EFComponents içine EFFilter.razor, EFSort.razor, EFPager.razor ve EFTable.razor ekle. Her bileşen filtre, sıralama, sayfalama veya tablo/form görevini üstlenir; gereksiz tasarım kodu ekleme.
+
+Adım-03: EF sayfaları — Components/Pages/School/EF içine EF_Departments.razor ve EF_Students.razor ekle. Bu sayfalar dört EF alt bileşenini aynı EFModel üzerinden bağlar; Simple dosyalarını değiştirme.
+
+Adım-04: EF menüsü — NavMenu_EF.razor.txt bağlantılarını mevcut nav öğesine ekle; Simple bağlantılarını koru. /ef_departments_simple ile /ef_departments, /ef_students_simple ile /ef_students sayfalarını karşılaştır.
+
+Adım-05: UI enumları — Core/Enums içine UIAction.cs ve SortDirection.cs ekle.
+
+Adım-06: Alan tanımları — Core/FieldDefinitions içine FieldDefinition.cs ve FieldOption.cs ekle.
+
+Adım-07: Yardımcılar — Core/Helpers içine PropertyInput.cs ve XFormHelper.cs ekle.
+
+Adım-08: X alt bileşenleri — Components/XComponents içine XPageTitle.razor, XFilter.razor, XSort.razor, XPager.razor, XForm.razor ve XTable.razor ekle. Simple sayfalardaki başlık, ölçütler, form ve tablo bölümlerinin bu bileşenlere nasıl ayrıldığını incele.
+
+Adım-09: Varsayılan görsel — wwwroot/images içine no-image.svg ekle.
+
+Adım-10: İçe aktarmalar — _Imports.razor.txt içindeki using direktiflerini Components/_Imports.razor dosyasına ekle.
+
+Adım-11: DB sayfaları — Components/Pages/School içine Departments.razor ve Students.razor ekle. Bu sayfalar 03-1 ile aynı DbModel ve DbProvider altyapısını kullanır; Simple dosyalarını değiştirme.
+
+Adım-12: DB menüsü — NavMenu_UOW.razor.txt bağlantılarını mevcut nav öğesine ekle; Simple bağlantılarını koru. /departments-simple ile /departments, /students-simple ile /students sayfalarını karşılaştır.
+
+Adım-13: Sekmeler — Components/XComponents/XTabs içine XTabControl.razor ve XTabPage.razor ekle.
+
+Adım-14: Sekme stilleri — Aynı klasöre XTabControl.razor.css ekle.
+
+Adım-15: Karşılaştırma — EF Simple ve DB Simple sayfalardaki tekrarlarla yeni alt bileşenleri karşılaştır. DB tarafında GET/SET, SP, UOW, DbProvider ve DbModel sözleşmelerinin aynı kaldığını doğrula. EF tarafında EFQuery ve EFModel ile ortaklaşan işlemleri incele.

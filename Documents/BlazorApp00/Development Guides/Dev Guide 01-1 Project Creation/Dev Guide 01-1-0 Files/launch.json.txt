@@ -1,0 +1,21 @@
+VS Code launch.json dosyasının configurations dizisine eklenecek BlazorApp00 proje kaydı
+
+Aşağıdaki nesneyi ana çalışma klasöründeki .vscode/launch.json dosyasının configurations dizisine ekle; aynı name değerine sahip kayıt varsa onu güncelle. Bu açıklama başlığını JSON dosyasına kopyalama.
+
+{
+    "name": "BlazorApp00",
+    "type": "coreclr",
+    "request": "launch",
+    "preLaunchTask": "BlazorApp00: Derle",
+    "program": "${workspaceFolder}/Projects/BlazorApp00/bin/Debug/net8.0/BlazorApp00.dll",
+    "cwd": "${workspaceFolder}/Projects/BlazorApp00",
+    "args": [],
+    "stopAtEntry": false,
+    "console": "internalConsole",
+    "launchSettingsProfile": "https",
+    "launchSettingsFilePath": "${workspaceFolder}/Projects/BlazorApp00/Properties/launchSettings.json",
+    "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https://\\S+)"
+    }
+}

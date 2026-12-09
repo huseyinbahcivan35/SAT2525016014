@@ -1,0 +1,4 @@
+@* Konum: dosyanın başındaki @using direktifleri. *@
+@using BlazorApp00.Components.XComponents
+
+@using BlazorApp00.Components.XComponents.XTabs
