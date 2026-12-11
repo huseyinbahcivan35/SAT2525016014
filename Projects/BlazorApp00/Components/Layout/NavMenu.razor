@@ -1,67 +1,122 @@
-@* Konum: Components/Layout/NavMenu.razor içinde <nav class="flex-column"> altındaki bağlantı listesi.
-   Şablondaki Home, Counter, Weather ve hesap bağlantıları olduğu gibi kalır; aşağıdakiler onların yanına eklenir.
-   Mevcut EF ve Bölümler/Öğrenciler bağlantıları yeniden oluşturulmaz, yalnızca başlıkları değişir. *@
+@implements IDisposable
+@inject NavMenuService menu
+@inject UserAccessService access
+@inject AuthenticationStateProvider authentication
+@inject ILogger<NavMenu> logger
 
-@* Dev Guide 02-1 / 04-1: EF *@
-<div class="nav-item px-3">
-    <NavLink class="nav-link"
-             href="ef_departments_simple">
-        EF Bölümler (Simple)
-    </NavLink>
-</div>
-<div class="nav-item px-3">
-    <NavLink class="nav-link"
-             href="ef_students_simple">
-        EF Öğrenciler (Simple)
-    </NavLink>
-</div>
-<div class="nav-item px-3">
-    <NavLink class="nav-link"
-             href="ef_departments">
-        EF Bölümler (Alt bileşenler)
-    </NavLink>
-</div>
-<div class="nav-item px-3">
-    <NavLink class="nav-link"
-             href="ef_students">
-        EF Öğrenciler (Alt bileşenler)
-    </NavLink>
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand"
+           href="">BlazorApp00</a>
+    </div>
 </div>
 
-@* Dev Guide 03-1 / 04-1: DB (SP) *@
-<div class="nav-item px-3">
-    <NavLink class="nav-link" href="departments-simple">Bölümler (Simple)</NavLink>
+<div class="nav-scrollable">
+    <nav class="flex-column"
+         aria-label="@LJ["MainMenu"]">
+        @if (error is not null)
+        {
+            <p class="text-warning px-3 py-2"
+               role="alert">@LJ[error]</p>
+        }
+        @foreach (var group in groups)
+        {
+            @if (group.Key.Length == 0)
+            {
+                @Links(group)
+            }
+            else
+            {
+                <details class="menu-group"
+                         open
+                         @key="group.Key">
+                    <summary class="list-group-item">@LJ[group.Key]</summary>
+                    <div class="list-group list-group-flush">@Links(group)</div>
+                </details>
+            }
+        }
+    </nav>
 </div>
 
-<div class="nav-item px-3">
-    <NavLink class="nav-link" href="students-simple">Öğrenciler (Simple)</NavLink>
-</div>
-<div class="nav-item px-3">
-    <NavLink class="nav-link" href="departments">Bölümler (XComponents)</NavLink>
-</div>
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
 
-<div class="nav-item px-3">
-    <NavLink class="nav-link" href="students">Öğrenciler (XComponents)</NavLink>
-</div>
+    private List<IGrouping<string, NavMenuItem>> groups = [];
+    private string? error;
+    private bool disposed;
 
-@* Eski Yönerge 05: Modal *@
-<div class="nav-item px-3">
-    <NavLink class="nav-link" href="students-modals">
-        Öğrenciler - Modal
-    </NavLink>
-</div>
+    protected override Task OnInitializedAsync()
+    {
+        menu.Changed += OnMenuChanged;
+        authentication.AuthenticationStateChanged += OnAuthenticationChanged;
+        // Account sayfaları statiktir; OnAfterRenderAsync çalışmaz.
+        return HttpContext?.Request.Path.StartsWithSegments("/Account") == true
+            ? LoadAsync() : Task.CompletedTask;
+    }
 
-@* Eski Yönerge 07: Loglama *@
-<div class="nav-item px-3"><NavLink class="nav-link"
-         href="logs_file">Dosya Logları</NavLink></div>
-<div class="nav-item px-3"><NavLink class="nav-link"
-         href="logs_db">Veritabanı Logları</NavLink></div>
-<div class="nav-item px-3"><NavLink class="nav-link"
-         href="logs_trigger">Tetikleyici Logları</NavLink></div>
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await LoadAsync();
+        if (!disposed) StateHasChanged();
+    }
 
-<div class="nav-item px-3">
-    <NavLink class="nav-link"
-             href="students-logs">
-        Öğrenciler - Loglama
-    </NavLink>
-</div>
+    private async Task LoadAsync()
+    {
+        try
+        {
+            var principal = (await authentication.GetAuthenticationStateAsync()).User;
+            var roles = await access.GetRolesAsync(principal);
+            groups = (await menu.GetItemsAsync())
+                .Where(x => x.ShowInMenu && NavMenuService.CanAccess(x, roles))
+                .GroupBy(x => x.Group).ToList();
+            error = null;
+        }
+        catch (Exception ex)
+        {
+            groups = [];
+            error = "MenuLoadError";
+            logger.LogError(ex, "The menu could not be loaded.");
+        }
+    }
+
+    private RenderFragment Links(IEnumerable<NavMenuItem> items) => @<text>
+        @foreach (var item in items)
+        {
+            <div class="nav-item"
+                 @key="item.Id"
+                 style="--menu-color: @item.Color">
+                <NavLink class="nav-link"
+                         href="@item.Url"
+                         Match="@(item.Url == "" ? NavLinkMatch.All : NavLinkMatch.Prefix)">
+                    @if (item.Icon.Length > 0)
+                    {
+                        <span class="me-1"
+                              aria-hidden="true">@item.Icon</span>
+                    }
+                    @LJ[item.Text]
+                </NavLink>
+            </div>
+        }
+    </text>;
+
+    private void OnAuthenticationChanged(Task<AuthenticationState> state) => OnMenuChanged();
+    private void OnMenuChanged()
+    {
+        if (!disposed)
+        {
+            _ = InvokeAsync(async () =>
+            {
+                await LoadAsync();
+                StateHasChanged();
+            });
+        }
+    }
+
+    public void Dispose()
+    {
+        disposed = true;
+        menu.Changed -= OnMenuChanged;
+        authentication.AuthenticationStateChanged -= OnAuthenticationChanged;
+    }
+}
